@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para a troxa da Rizzi</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:'Segoe UI', sans-serif;
+background:linear-gradient(135deg,#ff9ecf,#ffcce6);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+max-width:500px;
+animation:aparecer 1.5s;
+}
+
+@keyframes aparecer{
+from{
+transform:scale(0.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+h1{
+color:#ff4fa3;
+font-size:40px;
+margin-bottom:10px;
+}
+
+h2{
+color:#ff77b7;
+margin-top:0;
+}
+
+p{
+font-size:18px;
+color:#555;
+}
+
+button{
+margin-top:20px;
+background:#ff4fa3;
+color:white;
+border:none;
+padding:14px 30px;
+border-radius:25px;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2c92;
+transform:scale(1.1);
+}
+
+#mensagem{
+margin-top:20px;
+font-weight:bold;
+color:#ff4fa3;
+font-size:20px;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff4fa3;
+animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎁 Rizzi Risadinha 🎁</h1>
+<h2>Feliz Dia das Mulheres Fofinha</h2>
+
+<p>
+Abre esse negócio logo ai porque foi chato fazer otaria.
+</p>
+
+<button onclick="surpresa()">Abrir surpresa 💌</button>
+
+<div id="mensagem"></div>
+
+</div>
+
+<script>
+
+function surpresa(){
+document.getElementById("mensagem").innerHTML =
+"Rizzi, Feliz dia das mulheres, Parabéns por ser a pessoa que você é, Uma mulher forte, intusiasmada, engraçada, Inteligente e Gentil, Saiba que você é muito especial para mim, não to falando isso só por ser dia das mulheres mas eu realmente tenho muito orgulho de você, Obrigado por tudo. ";
+}
+
+function criarCoracao(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(criarCoracao,400);
+
+</script>
+
+</body>
+</html>
